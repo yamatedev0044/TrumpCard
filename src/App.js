@@ -9,6 +9,7 @@ function App() {
 
   const [activeTab, setActiveTab] = useState("individuals");
 
+  const [clickRegion,setClickRegion] = useState(false);
 
   const [name, setName] = useState("");
   const [region, setRegion] = useState(null);
@@ -457,22 +458,94 @@ function App() {
                 from
               </span>
               <div className="flex-1 -mx-4 md:mx-0 px-4 md:px-0 md:w-[340px] md:max-w-[340px]">
-                <Select
-                  value={region}
-                  onChange={setRegion}
-                  options={regionOptions}
-                  placeholder="Region"
-                  className="relative mobile-dropdown"
-                  styles={{
-                    control: (base) => ({
-                      ...base,
-                      backgroundColor: "transparent",
-                      borderColor: "rgba(255,255,255,0.2)",
-                      color: "#ffffff",
-                    }),
-                    singleValue: (base) => ({ ...base, color: "#fff" }),
+                <button
+                  type="button"
+                  className="border border-[rgba(255,255,255,0.2)] pl-4 md:pl-8 pr-4 md:pr-8 py-3 md:py-4 outline-none w-full appearance-none focus:border-[rgba(255,255,255,0.4)] transition-colors text-base md:text-lg lg:text-xl align-middle text-left flex items-center justify-between bg-transparent rounded-4xl"
+                  style={{
+                    fontFamily: '"Instrument Sans", sans-serif',
+                    color: "rgb(255, 255, 255)",
+                    verticalAlign: "middle",
                   }}
-                />
+                  onClick={() => setClickRegion(!clickRegion)}
+                >
+                  <span className="flex-1">Region</span>
+                  <svg
+                    className="w-3 h-2 md:w-3 md:h-2 transition-transform duration-200 flex-shrink-0 ml-2"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.6)"
+                    strokeWidth="1.5"
+                    viewBox="0 0 12 8"
+                  >
+                    <path
+                      d="M1 1.5L6 6.5L11 1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                {clickRegion && (
+                  <div
+                  className="absolute top-full left-0 w-full bg-black border border-[rgba(255,255,255,0.4)] border-t-0 rounded-b-4xl shadow-2xl z-50 overflow-hidden max-h-48 md:max-h-64 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.3)_rgba(0,0,0,0.1)] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-white/30 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb]:border [&::-webkit-scrollbar-thumb]:border-white/10 [&::-webkit-scrollbar-thumb:hover]:bg-white/50"
+                  style={{ backdropFilter: "blur(20px)", opacity: 1, transform: "none" }}
+                >
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgb(255, 255, 255)" }}
+                  >
+                    Asia (Including Middle East)
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.87)" }}
+                  >
+                    North America
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.737)" }}
+                  >
+                    Oceania
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.608)" }}
+                  >
+                    Central America
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.475)" }}
+                  >
+                    South America
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.345)" }}
+                  >
+                    Caribbean
+                  </button>
+
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 md:px-6 py-3 md:py-4 hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150 text-sm md:text-base border-b border-[rgba(255,255,255,0.1)]"
+                    style={{ fontFamily: '"Instrument Sans", sans-serif', color: "rgba(255, 255, 255, 0.3)" }}
+                  >
+                    Africa
+                  </button>
+                </div>
+                )}
+                
               </div>
               <span className="hidden md:inline text-4xl md:text-5xl lg:text-7xl font-serif md:pl-2">
                 and I'm interested
@@ -571,7 +644,7 @@ function App() {
         </div>
       </main>
       <div className="bg-[#F5F5F7] md:px-4 md:py-[160px] py-[88px] text-gray-800">
-      <h2 className="text-4xl text-[60px] md:text-[90px] text-center !mb-[112px] md:tracking-[-3.15px] tracking-[-1.15px]">
+      <h2 className="text-4xl text-[60px] md:text-[90px] text-center !mb-[112px] md:tracking-[-3.15px] tracking-[-1.15px]" style={{lineHeight:'1'}}>
         Essential Information
         <br />
         and Guidance
